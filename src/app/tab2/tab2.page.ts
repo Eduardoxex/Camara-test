@@ -1,0 +1,26 @@
+import { Component } from '@angular/core';
+import {PhotoService} from '../services/photo.service';
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
+
+@Component({
+  selector: 'app-tab2',
+  templateUrl: 'tab2.page.html',
+  styleUrls: ['tab2.page.scss'],
+  standalone: false,
+})
+
+export class Tab2Page {
+
+  async ngOnInit(){
+    await this.PhotoService.loadSaved();
+    defineCustomElements(window);
+  }
+
+  constructor(public PhotoService: PhotoService) {}
+
+  addPhotoToGallery(){
+    this.PhotoService.addNewToGallery();
+  }
+
+}
+defineCustomElements(window);
